@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+chakrounview_demo.json
+chakrounview_journal.json
+*.log

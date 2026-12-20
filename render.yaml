@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: chakrounview-terminal-v18
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --workers 1 --threads 8 --timeout 120 main:app
+    healthCheckPath: /healthz
+    envVars:
+      - key: CHAKROUNVIEW_PUBLIC
+        value: "1"
+      - key: CHAKROUNVIEW_DATA_DIR
+        value: /var/data
+      - key: APP_USERNAME
+        sync: false
+      - key: APP_PASSWORD
+        sync: false
